@@ -16,6 +16,18 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
 .email-control{position:relative;display:inline-flex}.email-control button{border:0;padding:0;background:none;color:var(--ink);font:inherit;line-height:inherit;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;cursor:pointer}.email-control button:focus-visible{outline:2px solid var(--ink);outline-offset:6px}.email-tooltip{position:absolute;bottom:calc(100% + 10px);left:0;padding:6px 10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:11px;white-space:nowrap;visibility:hidden;opacity:0;pointer-events:none}.email-control:hover .email-tooltip,.email-control:focus-within .email-tooltip{visibility:visible;opacity:1}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.bookshelf-year{margin:0 0 12px;color:var(--muted);font:inherit;font-size:12px}
+.bookshelf-group:has(li) + .bookshelf-group{margin-top:26px}
+.bookshelf-group h4{margin:0 0 12px;color:var(--muted);font:inherit;font-size:11px}
+.bookshelf-group:not(:has(li)){display:none}
+.book-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.book{display:flex;align-items:flex-start;gap:12px;min-width:0;padding:12px;border:1px solid var(--line)}
+.book-cover{display:block;width:54px;height:80px;flex:none;object-fit:contain;object-position:center top}
+.book-info{min-width:0;overflow-wrap:anywhere}
+.book-title{margin:0 0 4px;font:normal 17px/1.25 var(--serif)}
+.book-meta{margin:0;color:var(--muted);font-size:11px;line-height:1.55}
+.book-note{margin:6px 0 0;font-size:12px;line-height:1.55}
+@media(max-width:480px){.book-list{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -23,6 +35,7 @@
   <div class="page">
     <header>
       <a class="wordmark" href="#about" aria-label="Declan Rewa, home">Declan Rewa<span class="period">.</span></a>
+      <nav aria-label="Main navigation"><a href="#bookshelf">Bookshelf</a></nav>
     </header>
 
     <main id="about">
@@ -55,6 +68,30 @@
             <p class="subtitle">Global Supply Management Intern &middot; Austin, TX</p>
             <div class="detail"><p>Worked on sourcing chemicals and coatings, including supplier selection, commercial negotiations, and production pricing agreements. Built cost models to evaluate supplier pricing and worked on alternate sourcing to reduce reliance on a single supplier.</p></div>
           </details>
+        </div>
+      </section>
+
+      <section id="bookshelf" class="section bookshelf" aria-labelledby="bookshelf-title" tabindex="-1">
+        <div class="section-heading"><h2 id="bookshelf-title">Bookshelf</h2></div>
+        <h3 class="bookshelf-year">2027</h3>
+
+        <!-- To add a book, copy this card into the appropriate list below. Cover and note are optional.
+        <li class="book">
+          <img class="book-cover" src="covers/title.jpg" alt="" width="54" height="80" loading="lazy">
+          <div class="book-info">
+            <h5 class="book-title">Book title</h5>
+            <p class="book-meta">Author name</p>
+            <p class="book-note">A short reading note.</p>
+          </div>
+        </li>
+        -->
+        <div class="bookshelf-group">
+          <h4>Currently reading</h4>
+          <ul class="book-list" role="list"></ul>
+        </div>
+        <div class="bookshelf-group">
+          <h4>Finished</h4>
+          <ul class="book-list" role="list"></ul>
         </div>
       </section>
 
